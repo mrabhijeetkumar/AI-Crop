@@ -16,6 +16,7 @@ import random
 import shutil
 import stat
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import zipfile
@@ -91,7 +92,11 @@ def safe_member(name: str) -> PurePosixPath:
 
 
 def extract(archive: Path, target: Path, source: str):
-    count = 0
+    # Preflight names before opening any destination. Default Mac volumes can
+    # alias differently cased/normalized names (PlantDoc has six such pairs).
+    entries = []
+    aliases = defaultdict(list)
+    portable_key = lambda path: unicodedata.normalize("NFC", path.as_posix()).casefold()
     with zipfile.ZipFile(archive) as handle:
         for member in handle.infolist():
             path = safe_member(member.filename)
@@ -110,17 +115,36 @@ def extract(archive: Path, target: Path, source: str):
                     continue
                 if relative.parts[0] not in {"train", "test", "README.md", "LICENSE.txt"}:
                     continue
+            if member.is_dir():
+                continue
+            entries.append((member, relative))
+            aliases[portable_key(relative)].append(relative)
+        if source == "plantvillage" and any(len(group) > 1 for group in aliases.values()):
+            raise ValueError("PlantVillage archive has ambiguous paths; official split names need review")
+        plan, renamed, destinations = [], {}, set()
+        for member, relative in entries:
+            original = relative
+            if len(aliases[portable_key(relative)]) > 1:
+                digest = hashlib.sha256(relative.as_posix().encode("utf-8")).hexdigest()
+                relative = relative.with_name(f"source-{digest}{relative.suffix.lower()}")
+                renamed[original.as_posix()] = relative.as_posix()
+            key = portable_key(relative)
+            if key in destinations:
+                raise ValueError(f"Archive destination collision: {relative}")
+            destinations.add(key)
             output = target.joinpath(*relative.parts)
             if not output.resolve().is_relative_to(target.resolve()):
                 raise ValueError(f"Archive escapes output directory: {relative}")
-            if member.is_dir():
-                output.mkdir(parents=True, exist_ok=True)
-                continue
+            plan.append((member, output))
+        for member, output in plan:
             output.parent.mkdir(parents=True, exist_ok=True)
             with handle.open(member) as src, output.open("wb") as dst:
                 shutil.copyfileobj(src, dst, 1024 * 1024)
-            count += 1
-    print(f"Extracted {source}: {count} files", flush=True)
+    paths = [output for _, output in plan]
+    print(f"Extracted {source}: {len(paths)} files ({len(renamed)} collision-safe names)", flush=True)
+    # Callers must audit only these members. Older aliased copies and unrelated
+    # files can remain on disk without being silently counted as training data.
+    return paths, renamed
 
 
 def inspect_image(path: Path, root: Path) -> dict:
@@ -254,8 +278,12 @@ def prepare(root: Path, seed: int, workers: int, skip_download: bool):
                 download(url, root / item["local"], item["sha256"])
             elif not (root / item["local"]).is_file() or sha256(root / item["local"]) != item["sha256"]:
                 raise ValueError(f"Missing or unverified source: {item['local']}")
-    extract(root / "downloads/plantvillage-data.zip", root / "images/plantvillage", "plantvillage")
-    extract(root / "downloads/plantdoc.zip", root / "images/plantdoc", "plantdoc")
+    village_paths, _ = extract(root / "downloads/plantvillage-data.zip", root / "images/plantvillage", "plantvillage")
+    doc_paths, renamed = extract(root / "downloads/plantdoc.zip", root / "images/plantdoc", "plantdoc")
+    write_json(root / "reports/extraction.json", {
+        "plantdoc_renamed_paths": renamed,
+        "note": "Original ZIP paths map to extracted paths relative to images/plantdoc. Legacy files are preserved but are not audited or used."
+    })
     leaf_map = json.loads((root / "sources/plantvillage/leaf_grouping/leaf-map.json").read_text())
     official = {}
     for split in ("train", "test"):
@@ -264,7 +292,7 @@ def prepare(root: Path, seed: int, workers: int, skip_download: bool):
                 raise ValueError(f"Duplicate entry across official split files: {line}")
             official[line] = split
     mapping = json.loads((HERE / "plantdoc-labels.json").read_text())
-    image_paths = sorted(path for path in (root / "images").rglob("*") if path.suffix.lower() in IMAGE_SUFFIXES and path.is_file())
+    image_paths = sorted(path for path in village_paths + doc_paths if path.suffix.lower() in IMAGE_SUFFIXES)
     print(f"Decoding and hashing {len(image_paths)} images...", flush=True)
     inventory, excluded, village, doc = [], [], [], []
     with ThreadPoolExecutor(max_workers=workers) as pool:

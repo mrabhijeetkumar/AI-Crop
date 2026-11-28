@@ -61,3 +61,26 @@ claim or deployable trained model from this setup. Website behavior, the existin
 placeholder disease engine, UI/UX and LLM integration still need implementation.
 The next command is the full training command in `README.md`; further work should
 include field data, expert label review, calibration and unknown-input handling.
+
+## Mac follow-up: 28 November 2026
+
+The user supplied a completed native Mac run with Python 3.12.16, PyTorch 2.10.0,
+and a passed MPS forward/backward smoke test. The log reported 2,572 PlantDoc
+images and 916 external-development images instead of 2,578 and 917.
+
+Inspection of the pinned upstream Git tree found six distinct file pairs whose
+names collide after case normalization, including `CAR1.jpg` / `car1.jpg`.
+Their Git blob hashes differ. This explains the six-image loss on a
+case-insensitive filesystem; only the potato pair affects the mapped development
+split. The original ZIP is intact and can recover the overwritten images.
+
+The updated extractor assigns deterministic unique names to colliding members,
+keeps an original-to-extracted path map, and uses its extracted member list for
+auditing. It preserves older copies without including them in the new manifests.
+
+Nine regression tests now pass, including case/Unicode aliases, distinct payload
+preservation, repeat extraction and exclusion of legacy copies. A separate ZIP
+fixture built from all filenames in the pinned upstream Git tree retained 2,578
+distinct image paths and all 12 members of the six collision pairs. That fixture
+used placeholder payloads; it was a filename-layout test, not a new image audit.
+The repaired full audit must still be run on the user's Mac before training.

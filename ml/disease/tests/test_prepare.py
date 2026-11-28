@@ -2,6 +2,7 @@ import copy
 from pathlib import Path
 import sys
 import tempfile
+import unicodedata
 import unittest
 import zipfile
 
@@ -46,6 +47,39 @@ class PreparationTests(unittest.TestCase):
             first, second = (inspect_image(root / name, root) for name in ("a.png", "b.png"))
             self.assertNotEqual(first["sha256"], second["sha256"])
             self.assertEqual(first["pixel_sha256"], second["pixel_sha256"])
+
+    def test_case_collisions_keep_both_payloads_and_ignore_legacy_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive, target = root / "plantdoc.zip", root / "out"
+            legacy = target / "train/Apple rust leaf/CAR1.jpg"
+            legacy.parent.mkdir(parents=True)
+            legacy.write_bytes(b"old overwritten payload")
+            names = {"CAR1.jpg": b"first image", "car1.jpg": b"second image", "other.jpg": b"third image"}
+            with zipfile.ZipFile(archive, "w") as handle:
+                for name, payload in names.items():
+                    handle.writestr("PlantDoc/train/Apple rust leaf/" + name, payload)
+            paths, renamed = extract(archive, target, "plantdoc")
+            self.assertEqual(len(paths), 3)
+            self.assertEqual(len({str(p).casefold() for p in paths}), 3)
+            self.assertEqual({p.read_bytes() for p in paths}, set(names.values()))
+            self.assertEqual(len(renamed), 2)
+            self.assertNotIn(legacy, paths)
+            self.assertEqual(legacy.read_bytes(), b"old overwritten payload")
+            again, again_renamed = extract(archive, target, "plantdoc")
+            self.assertEqual((paths, renamed), (again, again_renamed))
+
+    def test_unicode_aliases_have_distinct_portable_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "plantdoc.zip"
+            with zipfile.ZipFile(archive, "w") as handle:
+                handle.writestr("PlantDoc/train/leaf/caf\u00e9.jpg", b"composed")
+                handle.writestr("PlantDoc/train/leaf/cafe\u0301.jpg", b"decomposed")
+            paths, renamed = extract(archive, root / "out", "plantdoc")
+            self.assertEqual(len(renamed), 2)
+            self.assertEqual(len({unicodedata.normalize("NFD", str(p)).casefold() for p in paths}), 2)
+            self.assertEqual({p.read_bytes() for p in paths}, {b"composed", b"decomposed"})
 
     def test_test_leaf_mate_and_exact_duplicate_removed_from_train(self):
         rows = [row("test", "test", "leaf1"), row("mate", leaf="leaf1"),

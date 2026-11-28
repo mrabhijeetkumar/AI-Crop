@@ -32,6 +32,27 @@ Interrupted downloads resume through `.part` files. Completed files must match
 the SHA-256 values in `sources.json`. A checksum mismatch stops setup rather than
 accepting a changed archive. Reruns validate/extract/audit the pinned source again.
 
+PlantDoc contains six pairs of names differing only by case. On typical Mac
+volumes these used to overwrite each other, yielding 2,572 instead of 2,578
+images. The extractor now gives all members of those pairs stable unique names
+on both operating systems, records the original names in
+`reports/extraction.json`, and audits only members of the verified archives.
+Older extracted copies are preserved on disk but excluded from the new manifests.
+
+For an already installed checkout, fetch the updated setup branch and switch to
+it before rerunning preparation. Existing ZIPs can be reused without networking:
+
+```bash
+.venv-disease/bin/python ml/disease/prepare.py \
+  --data-dir ../AI-Crop-Data --skip-download
+```
+
+After repair, expect `plantdoc: 2578` and `external_dev: 917`; the 16,405 training,
+2,904 validation, 4,841 internal test and 85 external test counts stay the same.
+Repair changes external manifest paths/fingerprints, so do it before training.
+The original downloaded Mac launcher is pinned to the first setup commit;
+after updating that checkout, use the commands here rather than that launcher.
+
 ## Data sources and attribution
 
 | Dataset | Pinned source | Use |
@@ -144,5 +165,6 @@ git diff --check
 ```
 
 Tests check traversal rejection, color-only extraction, decoded-pixel deduplication,
-leaf/test isolation, conflicting labels, split determinism and leakage detection.
+leaf/test isolation, conflicting labels, split determinism, leakage detection,
+case/Unicode filename collisions, reruns and exclusion of older extracted copies.
 Real-data audit results are in `AI-Crop-Data/reports/preparation.json`.

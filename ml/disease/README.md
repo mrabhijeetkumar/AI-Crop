@@ -168,3 +168,11 @@ Tests check traversal rejection, color-only extraction, decoded-pixel deduplicat
 leaf/test isolation, conflicting labels, split determinism, leakage detection,
 case/Unicode filename collisions, reruns and exclusion of older extracted copies.
 Real-data audit results are in `AI-Crop-Data/reports/preparation.json`.
+
+## After the baseline's external evaluation
+
+The initial Mac run showed a large gap between internal and external accuracy.
+See [ADAPTATION.md](ADAPTATION.md) for the supplied diagnostic results and the
+separate development-data grouping and partial fine-tuning experiment. It keeps
+baseline/test manifests intact, uses a validation regression guard, and makes no
+accuracy guarantee. Run its preparation step before `finetune.py`.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Crop · Validation review</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#18352a;background:#f4f7f3;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:0 auto;padding:36px 22px}
+header{margin-bottom:24px}h1{font-size:30px;letter-spacing:-.6px;margin:4px 0 10px}h2{font-size:21px}h3{font-size:16px;overflow-wrap:anywhere;margin:10px 0 16px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#426b53}
+.notice,.panel{border:1px solid #d4e0d6;background:#fff;border-radius:12px;padding:18px;margin:18px 0}
+.notice{border-left:4px solid #9b742b;background:#fffcf4}.muted{color:#5b6c61;font-size:14px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e3eae4;white-space:nowrap}th{background:#f2f6f1}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:22px 0}label{font-size:14px}select{margin-left:8px;padding:8px;border:1px solid #becfc2;border-radius:6px;background:white;color:#18352a}
+.grid{display:grid;gap:20px}.card{background:#fff;border:1px solid #d5e0d6;border-radius:12px;padding:20px}.card[hidden]{display:none}.tag{display:inline-block;font-size:12px;text-transform:uppercase;font-weight:700;color:#6b5222;background:#f6eddc;padding:3px 9px;border-radius:4px}
+.images{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}figure{margin:0;min-width:0}img{width:100%;height:230px;object-fit:contain;background:#f2f4f0;border-radius:6px}figcaption{font-size:12px;color:#647368;margin-top:7px}
+.card p{font-size:14px;overflow-wrap:anywhere}summary{cursor:pointer;font-size:13px}code{font-size:12px;overflow-wrap:anywhere}footer{margin-top:28px;font-size:13px;color:#5b6c61}
+@media(max-width:650px){main{padding:24px 14px}.images{grid-template-columns:1fr 1fr}.images figure:first-child{grid-column:1/-1}img{height:180px}h1{font-size:25px}.card{padding:14px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">AI Crop · Development tools</div><h1>Validation image review</h1>
+<p>Fixed model · __SAMPLES__ development-validation images · no final-test inference</p></header>
+<div class="notice"><strong>Research review, not a diagnosis.</strong> “Known crop oracle” assumes the correct crop is already supplied from the dataset label. Its score is not image-only accuracy. Dataset labels need expert review; all model scores remain uncalibrated.</div>
+<section class="panel"><h2>Controlled comparisons</h2><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Accuracy</th><th>Observed-class macro-F1</th><th>Wrong crop</th></tr></thead><tbody>__TABLE_ROWS__</tbody></table></div>
+<p class="muted">Center crop is the current default. Letterbox keeps the full frame with padding; this audit does not change the deployed preprocessing or model weights.</p></section>
+<h2>Review examples</h2><p class="muted">__SHOWN_ERRORS__ current-mode errors are shown, followed by eligible quarantined images. “Current model crop” shows what the selected model's usual input view retains. Possible overlaps with reserved validation/test images are withheld from this gallery. The CSV contains predictions for every validation image.</p>
+<div class="controls"><label>Crop<select id="crop"><option value="all">All crops</option><option value="maize">Maize</option><option value="potato">Potato</option><option value="tomato">Tomato</option></select></label>
+<label>View<select id="kind"><option value="all">All displayed</option><option value="error">Prediction errors</option><option value="quarantine">Quarantined for review</option></select></label><span id="count" class="muted" aria-live="polite"></span></div>
+<section class="grid">__CARDS__</section>
+<footer>Local report. This page does not upload images, change labels, select a new model, or prescribe treatment. Image sources and licenses remain those of the original datasets.</footer>
+</main><script>
+const crop=document.getElementById('crop'),kind=document.getElementById('kind');
+const cards=Array.from(document.querySelectorAll('.card'));
+function filter(){let visible=0;cards.forEach(card=>{const show=(crop.value==='all'||card.dataset.crop===crop.value)&&(kind.value==='all'||card.dataset.kind===kind.value);card.hidden=!show;if(show)visible++;});document.getElementById('count').textContent=visible+' of '+cards.length+' displayed examples';}
+crop.addEventListener('change',filter);kind.addEventListener('change',filter);filter();
+</script></body></html>

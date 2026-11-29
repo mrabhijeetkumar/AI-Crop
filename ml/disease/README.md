@@ -176,3 +176,8 @@ See [ADAPTATION.md](ADAPTATION.md) for the supplied diagnostic results and the
 separate development-data grouping and partial fine-tuning experiment. It keeps
 baseline/test manifests intact, uses a validation regression guard, and makes no
 accuracy guarantee. Run its preparation step before `finetune.py`.
+
+After selecting a field-adapted candidate, use [VALIDATION-AUDIT.md](VALIDATION-AUDIT.md)
+to review errors visually and compare current preprocessing, full-frame padding
+and an explicitly labelled correct-crop oracle on development validation only.
+The audit reuses fixed weights and never evaluates final tests or retrains.

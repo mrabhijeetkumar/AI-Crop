@@ -126,3 +126,13 @@ is forced only inside that fixture to test that branch of the software.
 Compilation and whitespace checks passed. These are software checks, not evidence
 that the new method improves the user's model. Full-data grouping and fine-tuning
 must run where the original images and baseline checkpoint are available.
+
+## Follow-up results and image review
+
+The user subsequently completed the Mac run: 705 field-training images, 174
+field-validation images and 38 quarantined. The selected epoch-8 candidate raised
+accuracy on the same 174 validation images from 24.71% to 51.72%, and observed
+macro-F1 from 0.1917 to 0.5151. Reported final external-test accuracy was 52.94%
+on 85 images. These are user-supplied results, not a production acceptance claim.
+See [VALIDATION-AUDIT.md](VALIDATION-AUDIT.md) for the full comparison, remaining
+class/crop errors and the development-only visual audit command.

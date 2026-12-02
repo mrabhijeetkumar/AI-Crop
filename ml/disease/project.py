@@ -95,13 +95,17 @@ def check_runtime(data, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "review", "audit", "train", "finetune", "evaluate"])
+    parser.add_argument("action", choices=["check", "review", "audit", "train", "finetune", "benchmark", "evaluate"])
     parser.add_argument("--data-dir", type=Path, default=ROOT / "AI-Crop-Data")
-    parser.add_argument("--epochs", type=int, default=12)
-    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--epochs", type=int, help="Default: 24 for benchmark, 12 otherwise")
+    parser.add_argument("--batch-size", type=int, help="Default: 8 for benchmark, 16 otherwise")
     # There is deliberately no automatic test evaluation in setup or the VS Code tasks.
     parser.add_argument("--splits", nargs="+", choices=["test", "external_test", "val"])
     args = parser.parse_args()
+    if args.epochs is None:
+        args.epochs = 24 if args.action == "benchmark" else 12
+    if args.batch_size is None:
+        args.batch_size = 8 if args.action == "benchmark" else 16
     if args.epochs < 1 or args.batch_size < 1:
         parser.error("Epochs and batch size must be positive")
     data = args.data_dir.expanduser().resolve()
@@ -122,6 +126,8 @@ def main():
     common = ["--data-dir", str(data), "--batch-size", str(args.batch_size)]
     if args.action == "audit":
         command = ["audit_validation.py", *common, "--checkpoint", str(inside(data, config["checkpoint"])), "--open"]
+    elif args.action == "benchmark":
+        command = ["benchmark.py", *common, "--epochs", str(args.epochs)]
     elif args.action == "train":
         command = ["train.py", *common, "--epochs", str(args.epochs)]
     elif args.action == "finetune":

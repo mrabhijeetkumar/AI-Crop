@@ -4,6 +4,10 @@ Already trained in a separate Mac checkout? See [AI-Crop-Start.md](../../AI-Crop
 to consolidate the existing code, data, checkpoints and review into your original
 website folder without downloading the datasets again.
 
+For the public/commercial field-accuracy goal, see [PRODUCT-QUALITY.md](PRODUCT-QUALITY.md).
+It includes a guarded EfficientNet-B0 comparison, a field-data collection template
+and dataset-source notes; no 90% accuracy result is claimed.
+
 This isolated setup downloads verified PlantVillage and PlantDoc archives, audits
 the images, prepares manifests, and runs a real neural-network smoke test. It
 does not change the website, production database, or existing inference routes.

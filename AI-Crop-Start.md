@@ -23,7 +23,8 @@ cd "$HOME/Downloads/AI Crop Profit"
 bash AI-Crop-Start.command
 ```
 
-Menu mein `1` website, `2` model setup check, `3` review, `4` validation audit.
+Menu mein `1` website, `2` model setup check, `3` review, `4` validation audit,
+`5` naya EfficientNet-B0 comparison train karta hai (up to 24 epochs).
 Website ke liye original `.env`, MongoDB aur API settings apply hote hain.
 Agar website dependencies missing hain, pehle `npm ci` chalao. Browser mein wahi
 URL kholo jo `npm run dev` print kare; existing HTTPS/cert settings retain hote hain.
@@ -95,10 +96,17 @@ mat samjho.
 
 ## Verification
 
-Connected Linux workspace: 34 automated checks passed, including an actual
+For the 90%+ field-accuracy objective and the new comparison command, read
+[ml/disease/PRODUCT-QUALITY.md](ml/disease/PRODUCT-QUALITY.md). Training a larger
+model does not guarantee that target; existing selected weights remain unchanged.
+
+Connected Linux workspace: 40 automated checks passed, including an actual
 MobileNet checkpoint load/forward pass after relocation into a path with spaces,
 reruns, changed-file refusal, checksum failures, symlink rollback and a check that
 environment-only setup does not invoke dataset preparation or training. The
 relocation test uses synthetic weights; the user's actual trained weights and
 Mac MPS runtime are verified by the installer on the Mac before the data move.
-The existing website build/runtime was not changed or revalidated by this step.
+The EfficientNet additions include real synthetic two-stage updates/reloading,
+selection guards and checks that final-test images are not consumed by training.
+No actual field-accuracy gain has yet been measured for this challenger. The
+existing website build/runtime was not changed or revalidated by this step.

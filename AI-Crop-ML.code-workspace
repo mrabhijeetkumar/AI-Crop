@@ -35,6 +35,12 @@
         "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
       },
       {
+        "label": "AI Crop: Train NEW EfficientNet comparison (up to 24 epochs)",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/project.py", "benchmark"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
         "label": "AI Crop: Train a NEW baseline (12 epochs)",
         "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
         "args": ["-u", "ml/disease/project.py", "train", "--epochs", "12"],

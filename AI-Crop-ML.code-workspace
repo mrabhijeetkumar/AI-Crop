@@ -1,0 +1,51 @@
+{
+  "folders": [{"name": "AI Crop Profit", "path": "."}],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv-disease/bin/python",
+    "files.watcherExclude": {
+      "**/AI-Crop-Data/**": true,
+      "**/.venv-disease/**": true
+    },
+    "search.exclude": {"**/AI-Crop-Data/**": true, "**/.venv-disease/**": true}
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "AI Crop: Website",
+        "type": "process", "command": "npm", "args": ["run", "dev"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
+        "label": "AI Crop: Check model setup",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/project.py", "check"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
+        "label": "AI Crop: Open dataset review",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["ml/disease/project.py", "review"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
+        "label": "AI Crop: Validation audit (no training)",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/project.py", "audit"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
+        "label": "AI Crop: Train a NEW baseline (12 epochs)",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/project.py", "train", "--epochs", "12"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
+        "label": "AI Crop: Train a NEW field candidate (12 epochs)",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/project.py", "finetune", "--epochs", "12"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      }
+    ]
+  }
+}

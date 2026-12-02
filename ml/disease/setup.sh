@@ -3,6 +3,11 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_dir="$(cd "$script_dir/../.." && pwd)"
+environment_only=false
+if [[ "${1:-}" == --environment-only ]]; then
+  environment_only=true
+  shift
+fi
 data_dir="${1:-$repo_dir/../AI-Crop-Data}"
 env_dir="$repo_dir/.venv-disease"
 
@@ -34,13 +39,17 @@ fi
 "$env_dir/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 12), "Use Python 3.12 for this isolated environment"'
 if [[ "$(uname -s)" == Linux ]]; then
   # Avoid installing multi-GB CUDA libraries on CPU-only hosts.
-  "$uv_bin" pip install --python "$env_dir/bin/python" --no-cache --link-mode copy \
+  "$uv_bin" pip install --python "$env_dir/bin/python" --link-mode copy \
     'torch==2.10.0' 'torchvision==0.25.0' --index-url https://download.pytorch.org/whl/cpu
 else
-  "$uv_bin" pip install --python "$env_dir/bin/python" --no-cache --link-mode copy \
+  "$uv_bin" pip install --python "$env_dir/bin/python" --link-mode copy \
     'torch==2.10.0' 'torchvision==0.25.0'
 fi
-"$uv_bin" pip install --python "$env_dir/bin/python" --no-cache --link-mode copy -r "$script_dir/requirements.txt"
+"$uv_bin" pip install --python "$env_dir/bin/python" --link-mode copy -r "$script_dir/requirements.txt"
+if [[ "$environment_only" == true ]]; then
+  echo 'Python environment ready. No dataset download, preparation or training was run.'
+  exit 0
+fi
 "$env_dir/bin/python" "$script_dir/prepare.py" --data-dir "$data_dir"
 "$env_dir/bin/python" "$script_dir/train.py" --data-dir "$data_dir" --smoke
 echo "Setup complete. Full training command:"

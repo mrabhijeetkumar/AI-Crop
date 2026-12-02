@@ -1,5 +1,9 @@
 # Disease datasets and real training setup
 
+Already trained in a separate Mac checkout? See [AI-Crop-Start.md](../../AI-Crop-Start.md)
+to consolidate the existing code, data, checkpoints and review into your original
+website folder without downloading the datasets again.
+
 This isolated setup downloads verified PlantVillage and PlantDoc archives, audits
 the images, prepares manifests, and runs a real neural-network smoke test. It
 does not change the website, production database, or existing inference routes.

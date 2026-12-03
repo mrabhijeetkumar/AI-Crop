@@ -1,0 +1,151 @@
+{
+  "review_date": "2026-11-30",
+  "input_archive_sha256": "ce378480b851d88415cc3165690e401f25efc025a082e622c98f98cb0eac68e7",
+  "visually_reviewed_gallery_entries": 83,
+  "additional_source_entries": 13,
+  "total_visually_reviewed_entries": 96,
+  "quarantined_conflict_groups": 16,
+  "priority_validation_entries": 14,
+  "review_queue_rows": 209,
+  "priority_validation_evidence": {
+    "filename_review": 10,
+    "source_caption_conflict": 1,
+    "multiple_disease_comparison": 2,
+    "non_photo_illustration": 1
+  },
+  "original_labels_modified": false,
+  "new_model_training": false,
+  "source_caption_match": {
+    "id": "E35",
+    "url": "https://commons.wikimedia.org/wiki/File:Late_blight_on_potato_leaf_2.jpg",
+    "source_image_phash_distance": 0
+  },
+  "tomato_source_files": [
+    {
+      "id": "T01",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/1058_0.jpeg?itok=OQkdtxgv.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Septoria_leaf_spot",
+      "source_sha1": "1fef1f829db88fb58d4d07729c4d16d348960933",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/1058_0.jpeg%3Fitok%3DOQkdtxgv.jpg",
+      "thumb": "tomato-source/T01.jpg"
+    },
+    {
+      "id": "T02",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/1576389-early%20blight%20symptoms.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Late_blight",
+      "source_sha1": "a557ffbc331800d691f19e6d58d856a904dd8021",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/1576389-early%2520blight%2520symptoms.jpg",
+      "thumb": "tomato-source/T02.jpg"
+    },
+    {
+      "id": "T03",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/Diseased-Tomato-Plant.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Late_blight",
+      "source_sha1": "00c2e692a0b211913f0bb0320d2286b5f9d02402",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/Diseased-Tomato-Plant.jpg",
+      "thumb": "tomato-source/T03.jpg"
+    },
+    {
+      "id": "T04",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/Early-bligh_t.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Leaf_Mold",
+      "source_sha1": "adc36dd7d243595d43a52e214d01defe67ecc2b9",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/Early-bligh_t.jpg",
+      "thumb": "tomato-source/T04.jpg"
+    },
+    {
+      "id": "T05",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/Early-blight.jpg",
+      "correct": "True",
+      "prediction": "Tomato___Early_blight",
+      "source_sha1": "233f3d61bbe8676ac6398191b92328843b4dbf42",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/Early-blight.jpg",
+      "thumb": "tomato-source/T05.jpg"
+    },
+    {
+      "id": "T06",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/Tomato-diseases-prevention-treatment.-Early-blight..jpg",
+      "correct": "False",
+      "prediction": "Tomato___Leaf_Mold",
+      "source_sha1": "8027d80577fbe6b950d243283412bce0893152e3",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/Tomato-diseases-prevention-treatment.-Early-blight..jpg",
+      "thumb": "tomato-source/T06.jpg"
+    },
+    {
+      "id": "T07",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/early%20blight%20%284%29.jpg?itok=gfK5C193.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Late_blight",
+      "source_sha1": "2ece168fbe58cdc19a38ed38d385812512362e51",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/early%2520blight%2520%25284%2529.jpg%3Fitok%3DgfK5C193.jpg",
+      "thumb": "tomato-source/T07.jpg"
+    },
+    {
+      "id": "T08",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/early-blight-in-high-tunnel-tomatoes-19tm74h.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Late_blight",
+      "source_sha1": "1b5bb51ff6f6e34f7b56f7beee37521dd5a6ffbf",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/early-blight-in-high-tunnel-tomatoes-19tm74h.jpg",
+      "thumb": "tomato-source/T08.jpg"
+    },
+    {
+      "id": "T09",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/early_blight_spots_l.jpg",
+      "correct": "True",
+      "prediction": "Tomato___Early_blight",
+      "source_sha1": "53ca5bd454cebc0884e2132f9288ce072244e09e",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/early_blight_spots_l.jpg",
+      "thumb": "tomato-source/T09.jpg"
+    },
+    {
+      "id": "T10",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/earlyblight.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Bacterial_spot",
+      "source_sha1": "57162c87ca9f4b61c15c08a7e1bbddab57977cfb",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/earlyblight.jpg",
+      "thumb": "tomato-source/T10.jpg"
+    },
+    {
+      "id": "T11",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/earlyblighttomato.jpg",
+      "correct": "False",
+      "prediction": "Potato___Late_blight",
+      "source_sha1": "cb50ad90a0ec6bde5751b97e584bfa4a9140faf8",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/earlyblighttomato.jpg",
+      "thumb": "tomato-source/T11.jpg"
+    },
+    {
+      "id": "T12",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/spotonleaf1.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Bacterial_spot",
+      "source_sha1": "b16c792ef72e0c0372579fe77682f184c5316530",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/spotonleaf1.jpg",
+      "thumb": "tomato-source/T12.jpg"
+    },
+    {
+      "id": "T13",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/tomato-blight-soil-treatment-early-tomato-blight-in-a-microcosm-lower-leaves-curl-up-and-die-bulls-eye-lesions-tomato-fungus-soil-treatment.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Late_blight",
+      "source_sha1": "95731b243b6210a84fdd230626fa148c59e5441a",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/tomato-blight-soil-treatment-early-tomato-blight-in-a-microcosm-lower-leaves-curl-up-and-die-bulls-eye-lesions-tomato-fungus-soil-treatment.jpg",
+      "thumb": "tomato-source/T13.jpg"
+    },
+    {
+      "id": "T14",
+      "path": "images/plantdoc/train/Tomato Early blight leaf/tomato_blight_early.jpg",
+      "correct": "False",
+      "prediction": "Tomato___Leaf_Mold",
+      "source_sha1": "e92d940a9f1929edf0daa5451b711097b4b436f5",
+      "source_url": "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/5467f6012d78d1c446145d5f582da6096f852ae8/train/Tomato%20Early%20blight%20leaf/tomato_blight_early.jpg",
+      "thumb": "tomato-source/T14.jpg"
+    }
+  ]
+}

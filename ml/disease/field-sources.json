@@ -1,0 +1,45 @@
+{
+  "irish_potato": {
+    "title": "Irish Potato Imagery Dataset for Early Detection of Crop Diseases",
+    "record_id": 8286529,
+    "directory_name": "irish-potato-8286529",
+    "source_url": "https://zenodo.org/records/8286529",
+    "metadata_url": "https://zenodo.org/api/records/8286529",
+    "doi": "10.5281/zenodo.8286529",
+    "license_id": "cc-by-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_verified_on": "2026-12-03",
+    "authors": "Hudson Laizer; Neema Mduma; Dina Machuve; Tumaini Lyimo; Claire Babirye; Jenifa Swai; Adam Siwingwa",
+    "location": "Tanzania; not an independent Indian-market validation set",
+    "role": "candidate field-development data; not yet split or merged",
+    "files": [
+      {
+        "name": "earlyblt.zip",
+        "url": "https://zenodo.org/api/records/8286529/files/earlyblt.zip/content",
+        "bytes": 2002133904,
+        "md5": "b548e41ecf600700d75ec51ac5bdd293",
+        "published_images": 17772,
+        "source_label": "early blight",
+        "proposed_model_label": "Potato___Early_blight"
+      },
+      {
+        "name": "lateblt.zip",
+        "url": "https://zenodo.org/api/records/8286529/files/lateblt.zip/content",
+        "bytes": 2439344884,
+        "md5": "59f0e1dbe4a223bc7921e1766edd4f23",
+        "published_images": 20499,
+        "source_label": "late blight",
+        "proposed_model_label": "Potato___Late_blight"
+      },
+      {
+        "name": "healthy.zip",
+        "url": "https://zenodo.org/api/records/8286529/files/healthy.zip/content",
+        "bytes": 2725288552,
+        "md5": "06d7c7f1c0ef778bb8dd0dd4786ef57f",
+        "published_images": 20438,
+        "source_label": "healthy",
+        "proposed_model_label": "Potato___healthy"
+      }
+    ]
+  }
+}

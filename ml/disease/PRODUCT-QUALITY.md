@@ -5,11 +5,19 @@ selected model achieved 92.91% on the internal PlantVillage test and 52.94% on
 85 external images. Its 174-image field-development accuracy is 51.72%.
 The higher internal score does not satisfy the field requirement.
 
+Update from the user's EfficientNet-B0 run: **63.79% (111/174)** on the same field
+development subset, observed-class macro-F1 **0.6304**. Maize: 31/34, potato: 13/37,
+tomato: 67/103. Seven labels still lack field train/validation examples. This is
+not a new independent product test, and the website still uses its existing route.
+The next step is [targeted potato field-data verification](FIELD-ACQUISITION.md),
+followed by image/group/label audit. The user has downloaded the three ZIPs;
+archive verification, curation and training integration are separate steps.
+
 This is an experimental model, not an approved product model. The 90% requirement
 is a goal, not a promised result from a model name, number of epochs, dataset size,
 or a softmax confidence threshold.
 
-## Concrete next experiment: EfficientNet-B0
+## Reproducing the EfficientNet-B0 experiment
 
 From the original website folder after updating/consolidating the new code:
 
@@ -119,10 +127,16 @@ Official model implementation: [torchvision EfficientNet-B0](https://docs.pytorc
 
 ## Software verification
 
-40 Python tests pass in the connected Linux workspace. The new tests perform
+53 Python tests pass in the connected Linux workspace. The benchmark tests perform
 real warmup/full-backbone updates and export/reload using synthetic data and
 random initial weights (to avoid a network dependency in tests). They check the
 acceptance guard, missing-class reporting, no-improvement behavior, reference
 preservation and exclusion of test images from training/evaluation during fitting.
 These are software checks, not measurements of EfficientNet's field accuracy.
-Full training on the user's Mac data remains to be run.
+Full training has now run on the user's Mac; the supplied field report is
+summarized above. No EfficientNet final-test result has been supplied.
+
+The 13 acquisition tests cover offline reuse of manual downloads, size/checksum
+failure, resumed/ignored HTTP ranges, truncated responses, source/license changes,
+unsafe ZIP paths, symlinks, read-only preview and preservation of existing models
+and split files. They use small synthetic archives, not the actual potato images.

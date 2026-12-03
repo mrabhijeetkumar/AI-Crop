@@ -8,6 +8,10 @@ For the public/commercial field-accuracy goal, see [PRODUCT-QUALITY.md](PRODUCT-
 It includes a guarded EfficientNet-B0 comparison, a field-data collection template
 and dataset-source notes; no 90% accuracy result is claimed.
 
+The user has now measured 63.79% field-development accuracy with EfficientNet.
+See [FIELD-ACQUISITION.md](FIELD-ACQUISITION.md) for the crop-level error analysis
+and offline verification of the three newly downloaded potato field archives.
+
 This isolated setup downloads verified PlantVillage and PlantDoc archives, audits
 the images, prepares manifests, and runs a real neural-network smoke test. It
 does not change the website, production database, or existing inference routes.

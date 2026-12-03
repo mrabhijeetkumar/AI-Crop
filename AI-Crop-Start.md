@@ -40,6 +40,16 @@ Manual ML commands (project root se):
 .venv-disease/bin/python ml/disease/project.py review
 ```
 
+Naye potato ZIPs download ho chuke hain to updated code se offline verification:
+
+```bash
+caffeinate -i .venv-disease/bin/python -u ml/disease/acquire_field.py --verify-existing
+```
+
+Yeh `AI-Crop-Data/candidate-sources/irish-potato-8286529/` mein existing files
+check karke `acquisition.json` banata hai. Details:
+[field-data verification](ml/disease/FIELD-ACQUISITION.md).
+
 `check` hashes, model structure aur ek zero-input forward pass verify karta hai;
 yeh nayi accuracy measurement nahi hai. `review` saved HTML kholta hai. Audit ko
 dobara banana ho tab `project.py audit`; usmein sirf development-validation images
@@ -100,7 +110,7 @@ For the 90%+ field-accuracy objective and the new comparison command, read
 [ml/disease/PRODUCT-QUALITY.md](ml/disease/PRODUCT-QUALITY.md). Training a larger
 model does not guarantee that target; existing selected weights remain unchanged.
 
-Connected Linux workspace: 40 automated checks passed, including an actual
+Connected Linux workspace: 53 automated checks passed, including an actual
 MobileNet checkpoint load/forward pass after relocation into a path with spaces,
 reruns, changed-file refusal, checksum failures, symlink rollback and a check that
 environment-only setup does not invoke dataset preparation or training. The
@@ -108,5 +118,8 @@ relocation test uses synthetic weights; the user's actual trained weights and
 Mac MPS runtime are verified by the installer on the Mac before the data move.
 The EfficientNet additions include real synthetic two-stage updates/reloading,
 selection guards and checks that final-test images are not consumed by training.
-No actual field-accuracy gain has yet been measured for this challenger. The
+User ke EfficientNet report mein same 174-image validation accuracy 63.79% hui
+(previous MobileNet 51.72%); independent product readiness establish nahi hui. The
 existing website build/runtime was not changed or revalidated by this step.
+Acquisition checks cover archive integrity, interrupted downloads and offline
+verification without modifying existing models or splits.

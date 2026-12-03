@@ -25,6 +25,7 @@ bash AI-Crop-Start.command
 
 Menu mein `1` website, `2` model setup check, `3` review, `4` validation audit,
 `5` naya EfficientNet-B0 comparison train karta hai (up to 24 epochs).
+`6` project build, datasets, models aur running local API ka health report banata hai.
 Website ke liye original `.env`, MongoDB aur API settings apply hote hain.
 Agar website dependencies missing hain, pehle `npm ci` chalao. Browser mein wahi
 URL kholo jo `npm run dev` print kare; existing HTTPS/cert settings retain hote hain.
@@ -56,6 +57,11 @@ dobara banana ho tab `project.py audit`; usmein sirf development-validation imag
 use hote hain. Setup ke liye existing model ko retrain karna zaroori nahi hai.
 
 ## Pehli baar consolidation
+
+Downloads mein bache project ZIPs/setup/review folders ko arrange aur check karna
+ho to [WORKSPACE-HEALTH.md](ml/disease/WORKSPACE-HEALTH.md) ka organizer command
+chalao. Unknown `data.zip` ko checksum identify hone se pehle potato data nahi
+mana jayega; unrelated application installers Downloads mein hi rahenge.
 
 Updated setup checkout se:
 
@@ -110,7 +116,7 @@ For the 90%+ field-accuracy objective and the new comparison command, read
 [ml/disease/PRODUCT-QUALITY.md](ml/disease/PRODUCT-QUALITY.md). Training a larger
 model does not guarantee that target; existing selected weights remain unchanged.
 
-Connected Linux workspace: 53 automated checks passed, including an actual
+Connected Linux workspace: 69 automated checks passed, including an actual
 MobileNet checkpoint load/forward pass after relocation into a path with spaces,
 reruns, changed-file refusal, checksum failures, symlink rollback and a check that
 environment-only setup does not invoke dataset preparation or training. The

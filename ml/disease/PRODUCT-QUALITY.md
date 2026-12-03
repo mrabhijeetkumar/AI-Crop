@@ -127,7 +127,7 @@ Official model implementation: [torchvision EfficientNet-B0](https://docs.pytorc
 
 ## Software verification
 
-53 Python tests pass in the connected Linux workspace. The benchmark tests perform
+69 Python tests pass in the connected Linux workspace. The benchmark tests perform
 real warmup/full-backbone updates and export/reload using synthetic data and
 random initial weights (to avoid a network dependency in tests). They check the
 acceptance guard, missing-class reporting, no-improvement behavior, reference
@@ -139,4 +139,9 @@ summarized above. No EfficientNet final-test result has been supplied.
 The 13 acquisition tests cover offline reuse of manual downloads, size/checksum
 failure, resumed/ignored HTTP ranges, truncated responses, source/license changes,
 unsafe ZIP paths, symlinks, read-only preview and preservation of existing models
-and split files. They use small synthetic archives, not the actual potato images.
+and split files. The project-organizer tests cover move previews, checksum-based
+identification, rollback, review import and protection of unrelated files. The
+health checker tests exercise safe API reporting, no redirects, missing images,
+private logs, timeouts and EfficientNet checkpoint loading without prediction.
+All acquisition/organizer tests use synthetic archives, not the actual potato
+images.

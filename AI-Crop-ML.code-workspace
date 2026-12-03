@@ -12,6 +12,12 @@
     "version": "2.0.0",
     "tasks": [
       {
+        "label": "AI Crop: Check project health",
+        "type": "process", "command": "${workspaceFolder}/.venv-disease/bin/python",
+        "args": ["-u", "ml/disease/workspace_health.py"],
+        "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []
+      },
+      {
         "label": "AI Crop: Website",
         "type": "process", "command": "npm", "args": ["run", "dev"],
         "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []

@@ -159,6 +159,38 @@ class BenchmarkIntegrationTests(unittest.TestCase):
             self.assertIsNone(report["selected_field_accuracy"])
             self.assertFalse(report["development_accuracy_target_met"])
 
+    def test_workspace_health_loads_candidates_without_training_or_test_predictions(self):
+        import workspace_health
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            classes = self.fixture(root)
+            plan_path = root / "adaptation/v1/plan.json"
+            plan = json.loads(plan_path.read_text())
+            plan["counts"] = {"field_train": 4, "field_val": 4, "quarantined": 0}
+            write_json(plan_path, plan)
+            reference = root / "models/reference.pt"
+            saved = torch.load(reference, weights_only=True, map_location="cpu")
+            saved["adaptation_plan_sha256"] = sha256(plan_path)
+            torch.save(saved, reference)
+            config = json.loads((root / "project.json").read_text())
+            config["checkpoint_sha256"] = sha256(reference)
+            write_json(root / "project.json", config)
+            candidate = root / "models/efficientnet-b0-benchmark-fixture/best.pt"
+            candidate.parent.mkdir()
+            torch.save({**saved, "architecture": "efficientnet_b0", "resize_interpolation": "bilinear",
+                        "state_dict": benchmark.challenger(len(classes), pretrained=False).state_dict()}, candidate)
+            preserved = {path: sha256(path) for path in root.rglob("*") if path.is_file()}
+            with patch.object(Images, "__getitem__", side_effect=AssertionError("No dataset inference allowed")), \
+                    patch("torch.hub.download_url_to_file", side_effect=AssertionError("No pretrained download allowed")):
+                result = workspace_health.ml_check(root)
+            self.assertEqual(result["status"], "passed")
+            self.assertEqual(result["efficientnet_candidates"][0]["sha256"], sha256(candidate))
+            self.assertFalse(result["accuracy_measured"])
+            self.assertFalse(result["test_inference_performed"])
+            self.assertFalse(result["training_performed"])
+            for path, fingerprint in preserved.items():
+                self.assertEqual(sha256(path), fingerprint)
+
 
 if __name__ == "__main__":
     unittest.main()

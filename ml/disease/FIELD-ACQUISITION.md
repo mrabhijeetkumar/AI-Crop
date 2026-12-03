@@ -132,7 +132,7 @@ candidate ZIPs.
 
 ## Software checks
 
-All 53 disease-workflow Python tests pass in the connected Linux environment,
-including 13 acquisition tests with synthetic archives/HTTP responses. The live
+All 69 disease-workflow Python tests pass in the connected Linux environment,
+including acquisition and organizer tests with synthetic archives/HTTP responses. The live
 source metadata matches the pinned catalog. These checks do not validate the
 actual Mac archives, image labels or a new model's accuracy.
